@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日本型フォーメーションの安全再設計</title>
+
+  <!-- React, ReactDOM, Babelの読み込み -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Tailwind CSSの読み込み -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- ブラウザ単体で動くアイコン（Phosphor Icons）の読み込み -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="bg-gray-100">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    function App() {
+      const [currentSlide, setCurrentSlide] = useState(0);
+
+      const slidesData = [
+        {
+          icon: <i className="ph ph-presentation-chart text-blue-600 text-3xl"></i>,
+          title: "日本型フォーメーションの安全再設計",
+          subtitle: "〜「小さなバディ」を内蔵するシステム〜",
+          content: (
+            <div className="flex flex-col items-center justify-center h-full text-center space-y-6">
+              <h1 className="text-4xl font-extrabold text-gray-800 tracking-tight leading-tight">
+                日本型フォーメーションの<br/><span className="text-blue-600">安全再設計</span>
+              </h1>
+              <p className="text-xl text-gray-600 font-medium">
+                単一点依存の脱却と「気づく力」のシステム化
+              </p>
+              <div className="mt-8 bg-blue-50 p-6 rounded-xl border border-blue-100 max-w-2xl text-left">
+                <p className="text-gray-700 leading-relaxed">
+                  従来の「ガイド主導・一極集中」の良さを活かしつつ、構造的な弱点（ダイバーの受動化・ガイドの多重タスク）を克服し、異常時の耐性を飛躍的に高める新しい安全設計と、日本の現場に適合する導入プロセスを提案します。
+                </p>
+              </div>
+            </div>
+          ),
+          charText: "議論の内容をスライド形式でまとめたよ！順番に見ていこう！"
+        },
+        {
+          icon: <i className="ph-fill ph-warning text-red-500 text-3xl"></i>,
+          title: "従来の課題と新しい設計思想",
+          content: (
+            <div className="space-y-6">
+              <div className="bg-red-50 p-5 rounded-xl border-l-4 border-red-500 shadow-sm">
+                <h3 className="font-bold text-red-700 mb-3 text-lg">従来の限界（単一点依存と受動化）</h3>
+                <p className="text-gray-700 mb-2">ガイド1人が「ナビ＋安全管理＋全員監視＋対応」を背負う多重タスクは、単一点依存（SPOF）であり破綻しやすい構造です。</p>
+                <p className="text-gray-700">また参加者は「ついていけばOK」と受動化し、異常検知能力が育ちません。</p>
+              </div>
+              <div className="bg-blue-50 p-5 rounded-xl border-l-4 border-blue-500 shadow-sm">
+                <h3 className="font-bold text-blue-800 mb-3 text-lg">新しい設計思想（4つの要点）</h3>
+                <ul className="list-disc pl-6 space-y-2 text-gray-700">
+                  <li>集中制御に<strong>「局所分散」</strong>を重ねる（SPOFを潰す）</li>
+                  <li>観測→解釈→行動の<strong>「検知プロセス」</strong>を個人側に戻す</li>
+                  <li>平時の効率より<strong>「異常時の耐性」</strong>を優先する</li>
+                  <li>人間要因を前提とした<strong>「簡単に守れる手順」</strong>にする</li>
+                </ul>
+              </div>
+            </div>
+          ),
+          charText: "ガイドさん一人に全部任せるのは、どうしても限界があるってことだね。"
+        },
+        {
+          icon: <i className="ph-fill ph-users text-indigo-500 text-3xl"></i>,
+          title: "アーキテクチャの再設計：セル化",
+          content: (
+            <div className="space-y-6 h-full flex flex-col justify-center">
+              <p className="text-lg text-gray-700">チームのフォーメーションを維持したまま、内部を論理的に分割します。</p>
+
+              <div className="grid grid-cols-2 gap-6">
+                <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                  <h3 className="font-bold text-indigo-800 mb-3 border-b-2 border-indigo-100 pb-2 text-lg">サブユニット化</h3>
+                  <ul className="list-disc pl-5 space-y-2 text-gray-700">
+                    <li>チームを<strong>2–3人のセル</strong>（バディ+1）に分割。</li>
+                    <li>各セルに最も安定した人をセルリーダーとして配置。</li>
+                    <li>視認範囲が縮小し、逸脱検知が圧倒的に早まる。</li>
+                    <li>同時多発的なトラブルに強くなる。</li>
+                  </ul>
+                </div>
+                <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                  <h3 className="font-bold text-indigo-800 mb-3 border-b-2 border-indigo-100 pb-2 text-lg">役割の明示（最小3役）</h3>
+                  <ul className="list-disc pl-5 space-y-2 text-gray-700">
+                    <li><strong>ナビ参照役</strong>：進行方向・位置の把握</li>
+                    <li><strong>ガス監視役</strong>：残圧・消費傾向の確認</li>
+                    <li><strong>安全監視役</strong>：浮力・体調・微細な兆候の確認</li>
+                  </ul>
+                  <p className="text-sm text-gray-500 mt-4 bg-gray-50 p-2 rounded">※兼務も可。「誰が何を見るか」を事前にブリーフィングで固定することが重要です。</p>
+                </div>
+              </div>
+            </div>
+          ),
+          charText: "まずは「誰が何を見るか」を小さく分けるんだね！これで気づきやすくなるよ。"
+        },
+        {
+          icon: <i className="ph-fill ph-check-circle text-green-500 text-3xl"></i>,
+          title: "異常を防ぐ新しいプロトコル",
+          content: (
+            <div className="grid grid-cols-2 gap-4 h-full">
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                <div className="flex items-center space-x-3 mb-3">
+                  <div className="w-8 h-8 rounded-full bg-green-100 text-green-700 flex items-center justify-center font-bold">1</div>
+                  <h3 className="font-bold text-gray-800 text-lg">定時チェック（拍を作る）</h3>
+                </div>
+                <p className="text-gray-600"><strong>60秒ごとに一斉OKチェック＋残圧指差し確認。</strong><br/>チェックの「間引き」を構造的に防止し、外界へ注意を戻させます。</p>
+              </div>
+
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                <div className="flex items-center space-x-3 mb-3">
+                  <div className="w-8 h-8 rounded-full bg-green-100 text-green-700 flex items-center justify-center font-bold">2</div>
+                  <h3 className="font-bold text-gray-800 text-lg">ターン圧の二重化</h3>
+                </div>
+                <p className="text-gray-600">各自の申告に加え、<strong>チームの最小残圧者</strong>に合わせて折り返します。サイレントガスアウトを未然に遮断します。</p>
+              </div>
+
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                <div className="flex items-center space-x-3 mb-3">
+                  <div className="w-8 h-8 rounded-full bg-green-100 text-green-700 flex items-center justify-center font-bold">3</div>
+                  <h3 className="font-bold text-gray-800 text-lg">ロスト時の即応ルール</h3>
+                </div>
+                <p className="text-gray-600">見失った場合、60秒以内の捜索後に<strong>セル単位で浮上</strong>開始。「下で待ち続ける」ことを禁止します。</p>
+              </div>
+
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                <div className="flex items-center space-x-3 mb-3">
+                  <div className="w-8 h-8 rounded-full bg-green-100 text-green-700 flex items-center justify-center font-bold">4</div>
+                  <h3 className="font-bold text-gray-800 text-lg">タスク管理（負荷上限）</h3>
+                </div>
+                <p className="text-gray-600">撮影等は「直近チェック完了＋セル内合意＋距離維持」が条件。いずれかが崩れたら<strong>即タスク中断</strong>。</p>
+              </div>
+            </div>
+          ),
+          charText: "定期的に「拍」を作ることで、サイレント悪化を早めに防げるんだ！"
+        },
+        {
+          icon: <i className="ph-fill ph-eye text-purple-500 text-3xl"></i>,
+          title: "ガイドの役割シフト",
+          content: (
+            <div className="space-y-6">
+              <div className="bg-gradient-to-r from-purple-50 to-blue-50 p-6 rounded-xl border border-purple-100 text-center">
+                <p className="text-xl font-bold text-gray-800">
+                  「個人の管理者」から<span className="text-purple-600 mx-2">▶</span>「セルの異常検知者」へ
+                </p>
+              </div>
+
+              <div className="flex space-x-6">
+                <div className="flex-1 bg-white p-5 rounded-xl shadow-sm border border-gray-200">
+                  <h3 className="font-bold text-purple-800 mb-3 border-b pb-2 flex items-center">
+                    <i className="ph-fill ph-eye text-xl mr-2"></i> 観るポイント（優先順）
+                  </h3>
+                  <ul className="list-disc pl-5 space-y-2 text-gray-700">
+                    <li>視線固定・OK応答遅延・位置ドリフト等の微細な兆候</li>
+                    <li>最小残圧者の推移</li>
+                    <li>セル間距離の伸長</li>
+                    <li className="font-medium text-purple-700 mt-2">※個人のトラブル「発生後」ではなく「発生前のズレ」を見る。</li>
+                  </ul>
+                </div>
+                <div className="flex-1 bg-white p-5 rounded-xl shadow-sm border border-gray-200">
+                  <h3 className="font-bold text-red-700 mb-3 border-b pb-2 flex items-center">
+                    <i className="ph-fill ph-warning text-xl mr-2"></i> 介入トリガーの数値化
+                  </h3>
+                  <ul className="list-disc pl-5 space-y-2 text-gray-700">
+                    <li>OK応答遅延が<strong>2拍連続</strong> → 介入</li>
+                    <li>セル間距離が<strong>10m超</strong> → 減速・再編</li>
+                    <li>個人残圧が平均より<strong>-40bar</strong> → 早期ターン検討</li>
+                  </ul>
+                </div>
+              </div>
+              <p className="text-center text-gray-600 font-medium">ガイドはセルで拾えなかった異常の「バックストップ（最後の砦）」となります。</p>
+            </div>
+          ),
+          charText: "ガイドさんは「人」じゃなくて「まとまり」を見るようになるんだね。最後の砦だよ！"
+        },
+        {
+          icon: <i className="ph-fill ph-shield-check text-yellow-500 text-3xl"></i>,
+          title: "現場導入のリアル：ミニマム実装",
+          content: (
+            <div className="space-y-5">
+              <p className="text-gray-700 text-lg">日本の現場では「責任の曖昧化」「手間増大」への反発が予想されます。これを回避するのが<strong>ミニマム実装</strong>です。</p>
+
+              <div className="bg-yellow-50 border-2 border-yellow-300 rounded-xl p-6 shadow-sm relative overflow-hidden">
+                <div className="absolute top-0 left-0 w-2 h-full bg-yellow-400"></div>
+                <h3 className="font-bold text-yellow-800 mb-3 text-xl">成功の鍵：思想は維持、見た目は変えない</h3>
+                <p className="text-gray-700 mb-4">フォーメーションの形は崩さず、内部だけを変えます。「教育」しようとせず、行動だけを指定するのがポイントです。</p>
+
+                <div className="bg-white p-4 rounded-lg shadow-inner">
+                  <p className="font-bold text-gray-800 mb-2">【ブリーフィング 魔法の3フレーズ（30秒以内）】</p>
+                  <ul className="list-decimal pl-6 text-gray-800 space-y-2 font-medium">
+                    <li>「今日はより安全にするため、この人と<strong>近くにいてください</strong>」</li>
+                    <li>「<strong>1分ごとにOKチェック</strong>の合図を出しますので返してください」</li>
+                    <li>「何か<strong>変だと思ったらすぐ</strong>教えてください」</li>
+                  </ul>
+                </div>
+              </div>
+              <p className="text-center text-gray-600 font-bold mt-2">常連グループから導入し、「楽になった」成功体験をガイドに先に作ります。</p>
+            </div>
+          ),
+          charText: "一気に変えずに、「見た目は同じ」でこっそり仕組みを入れるのが現場で通すコツだよ！"
+        },
+        {
+          icon: <i className="ph-fill ph-scales text-orange-500 text-3xl"></i>,
+          title: "事故時の説明責任の設計",
+          content: (
+            <div className="space-y-5">
+              <p className="text-gray-700 text-lg">セル制を導入しても、法的な責任構造は従来通りガイドに集中させます。</p>
+
+              <div className="grid grid-cols-2 gap-6 h-full">
+                <div className="bg-red-50 p-6 rounded-xl border border-red-200">
+                  <h3 className="font-bold text-red-800 mb-4 text-lg border-b border-red-200 pb-2">NGな考え方・説明</h3>
+                  <ul className="list-disc pl-5 text-gray-700 space-y-3">
+                    <li>「バディ同士で見てもらっていた」</li>
+                    <li>「セルに任せていた」</li>
+                    <li>「各自の判断に委ねていた」</li>
+                  </ul>
+                  <div className="mt-6 p-3 bg-red-100 text-red-700 rounded font-bold text-sm text-center">
+                    ※"委任"と解釈される表現は絶対NG！
+                  </div>
+                </div>
+
+                <div className="bg-green-50 p-6 rounded-xl border border-green-200">
+                  <h3 className="font-bold text-green-800 mb-4 text-lg border-b border-green-200 pb-2">正しい論理構造</h3>
+                  <ul className="list-disc pl-5 text-gray-700 space-y-3">
+                    <li>最終判断責任は<strong>100%ガイド</strong></li>
+                    <li>参加者はあくまで<strong>観察・通報の補助</strong></li>
+                    <li>「より早期に異常を発見するための<strong>合理的措置</strong>（監視密度の向上）」と位置づける</li>
+                  </ul>
+                </div>
+              </div>
+              <div className="bg-gray-800 text-white p-3 rounded-lg text-center font-bold text-lg shadow-md">
+                「任せた」のではなく、「観る目（センサー）を増やした」と設計・記録する。
+              </div>
+            </div>
+          ),
+          charText: "「任せた」って言っちゃうと責任問題になるから、「より安全に観るための工夫」って説明するんだね。"
+        },
+        {
+          icon: <i className="ph-fill ph-graduation-cap text-teal-500 text-3xl"></i>,
+          title: "講習カリキュラムへの統合",
+          content: (
+            <div className="space-y-5">
+              <p className="text-gray-700 text-lg">新科目は作らず、<strong>既存スキルに「検知と通報」の観点を重ねる</strong>だけです。</p>
+
+              <div className="space-y-4">
+                <div className="bg-white border-l-4 border-teal-400 shadow-sm p-4 rounded-r-xl flex items-center">
+                  <div className="w-32 font-bold text-teal-700 text-lg">OW (初級)</div>
+                  <div className="text-gray-700 flex-1">
+                    中性浮力・ツアー練習に「60秒OKチェック」「距離維持」を重ねる。<br/>
+                    <span className="font-bold text-sm text-teal-800 bg-teal-50 px-2 py-1 rounded mt-2 inline-block">評価: 異常兆候に気づき、5秒以内に通報できるか</span>
+                  </div>
+                </div>
+
+                <div className="bg-white border-l-4 border-blue-400 shadow-sm p-4 rounded-r-xl flex items-center">
+                  <div className="w-32 font-bold text-blue-700 text-lg">AOW (中級)</div>
+                  <div className="text-gray-700 flex-1">
+                    ナビ練習時に「自分の位置＋バディ位置」の二重把握。<br/>
+                    <span className="font-bold text-sm text-blue-800 bg-blue-50 px-2 py-1 rounded mt-2 inline-block">評価: 残圧・深度・位置の3点チェックを自発的に回せるか</span>
+                  </div>
+                </div>
+
+                <div className="bg-white border-l-4 border-orange-400 shadow-sm p-4 rounded-r-xl flex items-center">
+                  <div className="w-32 font-bold text-orange-700 text-lg">Rescue</div>
+                  <div className="text-gray-700 flex-1">
+                    事故対応の前段として「兆候リスト」での早期検知を明示。<br/>
+                    <span className="font-bold text-sm text-orange-800 bg-orange-50 px-2 py-1 rounded mt-2 inline-block">評価: 兆候段階で通報し、事故前介入を行えるか</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-teal-600 text-white p-3 text-center rounded-lg font-bold text-xl shadow-md">
+                合言葉：「近く・こまめに・変なら言う」
+              </div>
+            </div>
+          ),
+          charText: "判断は教えずに、気づいて伝えることだけを徹底するよ！合言葉は覚えやすいね。"
+        },
+        {
+          icon: <i className="ph-fill ph-brain text-pink-500 text-3xl"></i>,
+          title: "認知特性：小さな違和感に「気づく人」とは？",
+          content: (
+            <div className="space-y-5">
+              <p className="text-gray-700 text-lg">「気づく／気づかない」の違いは、スキルではなく<strong>認知の使い方（配分と習慣）</strong>の差です。</p>
+
+              <div className="grid grid-cols-2 gap-6">
+                <div className="bg-pink-50 p-6 rounded-xl border border-pink-200 relative overflow-hidden">
+                  <div className="absolute top-0 left-0 w-full h-1 bg-pink-400"></div>
+                  <h3 className="font-bold text-pink-800 mb-4 text-xl flex items-center"><i className="ph-fill ph-check-circle mr-2"></i>気づく人</h3>
+                  <ul className="space-y-3 text-gray-700">
+                    <li><strong className="text-pink-700">注意配分：</strong>自分＋外界に同時に帯域を割く（ヘッドアップ）。</li>
+                    <li><strong className="text-pink-700">比較フレーム：</strong>「いつもと違う」を検出するベースラインを持つ。</li>
+                    <li><strong className="text-pink-700">予測：</strong>「このままだとこうなる」と短期予測を回す。</li>
+                    <li><strong className="text-pink-700">閾値：</strong>低い閾値（小さなズレで反応、誤報OK）。</li>
+                  </ul>
+                </div>
+
+                <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 relative overflow-hidden">
+                  <div className="absolute top-0 left-0 w-full h-1 bg-gray-400"></div>
+                  <h3 className="font-bold text-gray-700 mb-4 text-xl flex items-center"><i className="ph-fill ph-warning mr-2"></i>気づかない人</h3>
+                  <ul className="space-y-3 text-gray-700">
+                    <li><strong className="text-gray-700">注意配分：</strong>内的タスク（浮力維持等）に帯域を使い切る。</li>
+                    <li><strong className="text-gray-700">比較フレーム：</strong>その瞬間だけを見る（比較しない）。</li>
+                    <li><strong className="text-gray-700">予測：</strong>現在の状態のみ評価。</li>
+                    <li><strong className="text-gray-700">閾値：</strong>高い閾値（確信がないと動かない）。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          ),
+          charText: "能力の差じゃなくて、どこに注意を向けるか、何と比較するかの「習慣」の違いなんだ！"
+        },
+        {
+          icon: <i className="ph-fill ph-handshake text-rose-500 text-3xl"></i>,
+          title: "小さな違和感に「気づく人」を潰さない環境づくり",
+          content: (
+            <div className="space-y-5">
+              <p className="text-gray-700 text-lg">「気づく人」は悪意ではなく、<strong>善意の運用や現場の空気で静かに潰れていきます。</strong></p>
+
+              <div className="space-y-4">
+                <div className="bg-white border-l-4 border-red-500 shadow-sm p-5 rounded-r-xl">
+                  <h4 className="font-bold text-red-700 text-lg flex items-center mb-2"><i className="ph-fill ph-warning mr-2"></i>潰す要因（通報コスト↑・価値↓）</h4>
+                  <ul className="list-disc pl-6 text-gray-700 space-y-1">
+                    <li><strong>同調圧力</strong>：「みんな大丈夫そう」に合わせて通報を控える。</li>
+                    <li><strong>完璧主義の圧力</strong>：「確実じゃないと報告しない」で迷う間に手遅れに。</li>
+                    <li><strong>過剰な統制</strong>：「ガイドが見てるから大丈夫」と参加者が観察をやめる。</li>
+                    <li><strong>タスク過多</strong>：写真撮影などで注意帯域が枯渇する。</li>
+                  </ul>
+                </div>
+
+                <div className="bg-white border-l-4 border-green-500 shadow-sm p-5 rounded-r-xl">
+                  <h4 className="font-bold text-green-700 text-lg flex items-center mb-2"><i className="ph-fill ph-shield-check mr-2"></i>気づく人を育てる・守る対策</h4>
+                  <ul className="list-disc pl-6 text-gray-700 space-y-1">
+                    <li><strong>定時OKチェック（60秒）</strong>：強制的に帯域を外界へ戻させる。</li>
+                    <li><strong>誤報歓迎の明文化</strong>：「確信はいらない、違和感で十分」と閾値を下げる。</li>
+                    <li><strong>即時の肯定フィードバック</strong>：通報に対して「教えてくれて助かった」と称賛し習慣化させる。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          ),
+          charText: "違和感があったら、怒られずにすぐ言える「心理的安全性」が一番大事だね！"
+        },
+        {
+          icon: <i className="ph-fill ph-flag text-blue-600 text-3xl"></i>,
+          title: "まとめ",
+          content: (
+            <div className="flex flex-col items-center justify-center h-full space-y-8 text-center">
+              <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-8 rounded-2xl shadow-xl max-w-3xl w-full">
+                <h2 className="text-3xl font-bold mb-4">結論</h2>
+                <p className="text-xl leading-relaxed">
+                  フォーメーションをやめる必要はありません。<br/>
+                  <span className="text-yellow-300 font-extrabold text-2xl">「小さなバディを内蔵したフォーメーション」</span><br/>
+                  に作り替えるだけです。
+                </p>
+              </div>
+              
+              <div className="max-w-3xl w-full text-left bg-white p-8 rounded-2xl shadow-md border border-gray-100">
+                <ul className="space-y-6 text-gray-700 text-lg">
+                  <li className="flex items-start">
+                    <i className="ph-fill ph-check-circle text-green-500 text-3xl mr-4 flex-shrink-0 mt-1"></i>
+                    <div>全体としては複雑化ではなく<strong>「役割の分解による単純化」</strong>です。</div>
+                  </li>
+                  <li className="flex items-start">
+                    <i className="ph-fill ph-check-circle text-green-500 text-3xl mr-4 flex-shrink-0 mt-1"></i>
+                    <div>日本の現場には、見た目を変えない<strong>「ミニマム実装」</strong>で徐々に浸透させます。</div>
+                  </li>
+                  <li className="flex items-start">
+                    <i className="ph-fill ph-check-circle text-green-500 text-3xl mr-4 flex-shrink-0 mt-1"></i>
+                    <div>個人の資質に依存していた「気づく力」を、<strong>システムと教育で安定的に再現</strong>します。</div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          ),
+          charText: "最後まで見てくれてありがとう！これで安全性がぐっと上がるね！"
+        },
+        {
+          icon: <i className="ph-fill ph-copyright text-gray-600 text-3xl"></i>,
+          title: "著作者情報・ライセンス",
+          content: (
+            <div className="flex flex-col items-center justify-center h-full space-y-6 text-center">
+              <div className="bg-white p-10 rounded-2xl shadow-sm border border-gray-200 max-w-2xl w-full space-y-8">
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <h3 className="text-gray-500 text-sm font-bold uppercase tracking-wider mb-2">作成日</h3>
+                    <p className="text-xl text-gray-800 font-medium">2026年5月6日</p>
+                  </div>
+                  <div>
+                    <h3 className="text-gray-500 text-sm font-bold uppercase tracking-wider mb-2">著作権情報</h3>
+                    <p className="text-xl text-gray-800 font-medium">&copy; 2026 Mitsugu Oyama</p>
+                  </div>
+                </div>
+
+                <div className="pt-8 border-t border-gray-100">
+                  <h3 className="text-gray-500 text-sm font-bold uppercase tracking-wider mb-4">ライセンス</h3>
+                  <div className="flex flex-col items-center justify-center space-y-3">
+                    <div className="flex space-x-3 text-5xl text-gray-800">
+                      <i className="ph-fill ph-creative-commons"></i>
+                      <i className="ph-fill ph-creative-commons-by"></i>
+                    </div>
+                    <p className="text-2xl font-bold text-gray-800">CC-BY 4.0</p>
+                    <p className="text-sm text-gray-600 leading-relaxed max-w-lg">
+                      （クリエイティブ・コモンズ 表示 4.0 国際）<br/>
+                      適切なクレジットを表示し、ライセンスへのリンクを提供し、変更があったらその旨を示すことを条件に、いかなる目的（営利目的を含む）でも、この作品を複製、頒布、再利用できます。
+                    </p>
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline text-sm mt-2 inline-flex items-center font-medium transition-colors">
+                      ライセンスの詳細を見る <i className="ph-bold ph-arrow-square-out ml-1"></i>
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          ),
+          charText: "この資料はCC-BY 4.0で公開されているよ！ルールを守って自由に活用してね！"
+        }
+      ];
+
+      const nextSlide = () => {
+        setCurrentSlide((prev) => (prev === slidesData.length - 1 ? prev : prev + 1));
+      };
+
+      const prevSlide = () => {
+        setCurrentSlide((prev) => (prev === 0 ? prev : prev - 1));
+      };
+
+      // 矢印キーでのページ遷移処理
+      useEffect(() => {
+        const handleKeyDown = (e) => {
+          if (e.key === 'ArrowRight') {
+            setCurrentSlide((prev) => (prev === slidesData.length - 1 ? prev : prev + 1));
+          } else if (e.key === 'ArrowLeft') {
+            setCurrentSlide((prev) => (prev === 0 ? prev : prev - 1));
+          }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+
+        // クリーンアップ関数
+        return () => {
+          window.removeEventListener('keydown', handleKeyDown);
+        };
+      }, [slidesData.length]);
+
+      const progress = ((currentSlide + 1) / slidesData.length) * 100;
+
+      return (
+        <div className="min-h-screen bg-gradient-to-br from-cyan-50 to-blue-100 flex flex-col items-center justify-center p-4 md:p-8 font-sans">
+
+          <div className="max-w-5xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col relative z-10" style={{ minHeight: '600px' }}>
+
+            {currentSlide !== 0 && (
+              <div className="px-8 py-5 border-b border-gray-100 flex items-center space-x-4 bg-gray-50/50">
+                {slidesData[currentSlide].icon}
+                <h2 className="text-2xl font-bold text-gray-800">{slidesData[currentSlide].title}</h2>
+              </div>
+            )}
+
+            <div className="flex-grow p-8 flex flex-col">
+              {slidesData[currentSlide].content}
+            </div>
+
+            <div className="bg-gray-50 border-t border-gray-200 px-6 py-4 flex justify-between items-center">
+              <button 
+                onClick={prevSlide} 
+                disabled={currentSlide === 0}
+                className={`flex items-center px-4 py-2 rounded-lg font-bold transition-colors ${currentSlide === 0 ? 'text-gray-400 cursor-not-allowed' : 'text-blue-600 hover:bg-blue-100'}`}
+              >
+                <i className="ph-bold ph-caret-left mr-1 text-xl"></i> 前へ
+              </button>
+
+              <div className="text-gray-500 font-medium">
+                Slide {currentSlide + 1} / {slidesData.length}
+              </div>
+
+              <button 
+                onClick={nextSlide} 
+                disabled={currentSlide === slidesData.length - 1}
+                className={`flex items-center px-4 py-2 rounded-lg font-bold transition-colors ${currentSlide === slidesData.length - 1 ? 'text-gray-400 cursor-not-allowed' : 'text-blue-600 hover:bg-blue-100'}`}
+              >
+                次へ <i className="ph-bold ph-caret-right ml-1 text-xl"></i>
+              </button>
+            </div>
+
+            <div className="w-full h-1.5 bg-gray-200">
+              <div 
+                className="h-full bg-blue-500 transition-all duration-300 ease-in-out" 
+                style={{ width: `${progress}%` }}
+              ></div>
+            </div>
+          </div>
+
+          {/* キャラクター画像は同じフォルダに「aoi02.png」として配置してください */}
+          <div className="fixed bottom-4 right-4 md:bottom-8 md:right-8 flex items-end space-x-2 z-50 pointer-events-none">
+            <div className="bg-white p-4 rounded-2xl shadow-xl relative max-w-[250px] md:max-w-xs text-sm font-bold border-2 border-blue-400 mb-12 md:mb-16 pointer-events-auto transform transition-transform hover:scale-105">
+              <div className="absolute -right-3 bottom-6 w-5 h-5 bg-white transform rotate-45 border-t-2 border-r-2 border-blue-400"></div>
+              {slidesData[currentSlide].charText}
+            </div>
+            <img 
+              src="aoi02.png" 
+              alt="Guide Character" 
+              className="w-24 md:w-32 h-auto object-contain drop-shadow-2xl pointer-events-auto" 
+              onError={(e) => { e.target.style.display = 'none'; }}
+            />
+          </div>
+
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
